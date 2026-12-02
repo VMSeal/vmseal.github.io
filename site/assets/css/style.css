@@ -4,20 +4,39 @@
 
     --bg: white;
     --fg: #202020;
+    --navbar-bg: rgb(255 255 255 / 60%);
     --border-colour: black;
     --light-border-colour: #9f9f9f;
     --link-colour: #2b55fa;
     --action-primary-colour: #007bff;
     --action-secondary-colour: #303030;
+
+    @media (prefers-color-scheme: dark) {
+        --bg: #161616;
+        --navbar-bg: var(--bg);
+        --fg: #e0e0e0;
+        --border-colour: #f0f0f0;
+        --light-border-colour: #606060;
+        --link-colour: #2b8fff;
+    }
 }
 
 body {
     margin: 0;
-    padding: 0
+    padding: 0;
+
+    background-color: var(--bg);
+    color: var(--fg);
+
+    @media (prefers-color-scheme: dark) {
+        * {
+            box-shadow: none !important; /* shadows obviously don't exist when it's dark. */
+        }
+    }
 }
 
 nav.navbar {
-    background-color: var(--bg);
+    background-color: var(--navbar-bg);
     z-index: 9999;
 
     position: fixed;
@@ -27,6 +46,8 @@ nav.navbar {
     height: var(--navbar-height);
 
     box-shadow: 0 4px 8px rgb(0 0 0 / 16%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 
     display: flex;
 
@@ -45,14 +66,24 @@ nav.navbar {
         }
     }
 
+    @media (prefers-color-scheme: dark) {
+        backdrop-filter: none;
+        border-bottom: 1px solid var(--light-border-colour);
+    }
+
     .brand img {
         padding: 16px;
 
         -webkit-user-drag: none;
         width: 300px;
+        height: 100%;
 
         @media (max-width: 400px) {
             width: 250px
+        }
+
+        @media (prefers-color-scheme: dark) {
+            filter: invert(1);
         }
     }
 }
@@ -73,6 +104,10 @@ nav.navbar {
     @media (max-width: 470px) {
         margin: var(--margin-top) 6px 0
     }
+}
+
+button {
+    color: var(--fg);
 }
 
 button.chevron {

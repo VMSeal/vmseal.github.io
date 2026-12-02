@@ -2,6 +2,7 @@ nav.navbar {
     position: initial;
     box-shadow: none;
     height: var(--navbar-height);
+    border-bottom: none;
 
     @media (max-width: 545px) {
         padding: 8px 0;
@@ -10,6 +11,14 @@ nav.navbar {
 
 #content {
     --margin-top: 0;
+
+    @media (max-width: 750px) {
+        --margin-top: 12px;
+    }
+
+    @media (max-width: 470px) {
+        margin: var(--margin-top) 6px 0
+    }
 }
 
 .hero {
@@ -19,6 +28,12 @@ nav.navbar {
     width: 100%;
     margin-bottom: 64px;
 
+    .headline {
+        @media (max-width: 470px) {
+            text-align: center;
+        }
+    }
+
     .screenshot {
         width: 100%;
     }
@@ -26,10 +41,24 @@ nav.navbar {
     .actions {
         display: flex;
         justify-content: end;
+        align-items: center;
         gap: 16px;
 
         @media (max-width: 750px) {
             justify-content: center;
+        }
+
+        @media (max-width: 400px) {
+            flex-direction: column;
+            margin: 32px;
+
+            .action {
+                width: 100%;
+            }
+
+            .action.with-icon {
+                justify-content: space-between;
+            }
         }
     }
 
@@ -45,6 +74,7 @@ nav.navbar {
         font-weight: bold;
 
         display: flex;
+
         align-items: center;
         gap: 12px;
 
@@ -54,12 +84,12 @@ nav.navbar {
 
         @media (hover: hover) {
             &:hover {
-                opacity: 0.7;
+                opacity: 0.8;
             }
         }
 
         &:active {
-            opacity: 0.5;
+            opacity: 0.6;
         }
     }
 

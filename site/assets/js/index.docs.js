@@ -16,11 +16,7 @@ function createChevron() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const elements = {
-        navbar: document.getElementById("navbar")
-    }
-
-    const headings = document.querySelectorAll("section > :is(h1, h2, h3, h4, h5, h6)");
+    const headings = document.querySelectorAll("section > :is(h1, h2, h3, h4, h5, h6)")
 
     for (const heading of headings) {
         const chevron = createChevron()

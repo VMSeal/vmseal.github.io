@@ -154,9 +154,9 @@ export class Section {
         // Used for removing the hash in the URL, if any, to ensure
         // the hash is not unintentionally included if the user decides
         // to copy the current address.
-        const onScrollAway = function () {
+        const onScrollAway = async () => {
             window.history.replaceState({}, document.title, CURRENT_BASE_URL)
-            window.removeEventListener('scrollend', onScrollAway)
+            window.removeEventListener('scroll', onScrollAway)
         }
 
         window.addEventListener("scroll", onScrollAway)

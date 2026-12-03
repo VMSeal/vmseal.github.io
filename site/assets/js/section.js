@@ -152,6 +152,12 @@ export class Section {
     scroll() {
         const navbar = ElementProvider.shared.get("navbar")
 
+        // Fixes a bug where if an element was previously scrolled to,
+        // and it gets scrolled to again, the CSS animation associated
+        // with the following class won't be triggered - since the class
+        // is already present.
+        this.heading.classList.remove("scrolled-into-view")
+
         window.scrollTo({
             top: this.heading.offsetTop - navbar.offsetHeight,
             left: 0,

@@ -1,22 +1,16 @@
 ---
 layout: docs
+overview: |
+    <p>
+        <b>Welcome!</b> <br/>
+        <br/>
+
+        This page aims to provide an overview about everything you need to know about VMSeal.
+    </p>
 ---
 
-<h1>Overview</h1>
-<p>
-    <b>Welcome!</b> <br/>
-    <br/>
-
-    This page aims to provide an overview about everything you need to know about VMSeal.
-</p>
-
-<hr/>
-
 <section id="features">
-    <h2 class="with-icon">
-        {% include icon.html icon="features" %}
-        Features
-    </h2>
+    <h2>Features</h2>
 
     <ul>
         <li>Security is built-in, not bolted-on.</li>
@@ -30,10 +24,7 @@ layout: docs
 </section>
 
 <section id="installation">
-    <h2 class="with-icon">
-        {% include icon.html icon="installation" %}
-        Installation
-    </h2>
+    <h2>Installation</h2>
 
     <p>
         There are currently no downloads available, and you thus have to build it yourself. <br/>
@@ -45,20 +36,14 @@ layout: docs
 </section>
 
 <section id="security">
-    <h2 class="with-icon">
-        {% include icon.html icon="security" %}
-        Security
-    </h2>
+    <h2>Security</h2>
 
     <p>
         In VMSeal, security is a core tenet, so read more about how the different aspects contributes to the whole security model below.
     </p>
 
     <section id="security-threat-model">
-        <h3 class="with-icon">
-            {% include icon.html icon="threat-model" %}
-            Threat Model
-        </h3>
+        <h3>Threat Model</h3>
 
         <p>
             The app treats its guests as if they are untrusted, but not necessarily compromised. <br/>
@@ -70,10 +55,7 @@ layout: docs
     </section>
 
     <section id="security-sandboxing">
-        <h3 class="with-icon">
-            {% include icon.html icon="sandboxing" %}
-            Sandboxing
-        </h3>
+        <h3>Sandboxing</h3>
 
         <p>
             The app has two layers which are treated differently in this regard;
@@ -81,10 +63,7 @@ layout: docs
         </p>
 
         <section id="security-sandboxing-frontend">
-            <h4 class="with-icon">
-                {% include icon.html icon="frontend" %}
-                Frontend
-            </h4>
+            <h4>Frontend</h4>
 
             <p>
                 The front-end to the VM service is sandboxed via macOS' <i>App Sandbox</i>. <br/>
@@ -113,10 +92,7 @@ layout: docs
         </section>
 
         <section id="security-sandboxing-vm-service">
-            <h4 class="with-icon">
-                {% include icon.html icon="vm-service" %}
-                VM service
-            </h4>
+            <h4>VM service</h4>
 
             <p>
                 The <i>Virtualization.framework</i> launches a dedicated VM service which is
@@ -128,10 +104,7 @@ layout: docs
     </section>
 
     <section id="security-source-code">
-        <h3 class="with-icon">
-            {% include icon.html icon="source-code" %}
-            Source Code
-        </h3>
+        <h3>Source Code</h3>
 
         <p>
             Swift is the primary and preferred language inside the source code. <br/>
@@ -149,10 +122,7 @@ layout: docs
     </section>
 
     <section id="security-the-user">
-        <h3 class="with-icon">
-            {% include icon.html icon="the-user" %}
-            The User
-        </h3>
+        <h3>The User</h3>
 
         <p>
             The user is considered a threat, in the way that they may make mistakes. <br/>
@@ -164,10 +134,7 @@ layout: docs
     </section>
 
     <section id="security-guest-os">
-        <h3 class="with-icon">
-            {% include icon.html icon="the-guest-os" %}
-            Guest OS
-        </h3>
+        <h3>Guest OS</h3>
 
         <p>
             As briefly mentioned in the previous section, VMSeal hardcodes the OS to be used into the source-code. <br/>
@@ -180,10 +147,7 @@ layout: docs
 </section>
 
 <section id="privacy">
-    <h2 class="with-icon">
-        {% include icon.html icon="privacy" %}
-        Privacy
-    </h2>
+    <h2>Privacy</h2>
 
     <p>
         No data is collected by VMSeal whatsoever, and it will never do so either.
@@ -191,10 +155,7 @@ layout: docs
 </section>
 
 <section id="about">
-    <h2 class="with-icon">
-        {% include icon.html icon="about" %}
-        About
-    </h2>
+    <h2>About</h2>
 
     <p>
         VMSeal is currently developed entirely by <a href="https://github.com/0xdefoliate">Axel H. Karlsson</a>. <br/>
@@ -204,10 +165,7 @@ layout: docs
     </p>
 
     <section id="Legal">
-        <h3 class="with-icon">
-            {% include icon.html icon="trademark" %}
-            Legal
-        </h3>
+        <h3>Legal</h3>
 
         <ul>
             <li>

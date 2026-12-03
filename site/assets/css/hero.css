@@ -29,6 +29,11 @@ nav.navbar {
     margin-bottom: 64px;
 
     .headline {
+        font-weight: bold;
+        @media (max-width: 545px) {
+            font-size: 1.3rem;
+        }
+
         @media (max-width: 470px) {
             text-align: center;
         }

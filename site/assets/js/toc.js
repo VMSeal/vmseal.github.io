@@ -1,5 +1,5 @@
-import {ElementProvider} from "./util.js";
-import {SectionProvider} from "./section.js";
+import { ElementProvider } from "./util.js"
+import { SectionProvider } from "./section.js"
 
 export class TableOfContents {
     sections
@@ -19,11 +19,8 @@ export class TableOfContents {
         this.wrapper.classList.add("table-of-contents")
     }
 
-    render() {
-        const fragment = new DocumentFragment()
-        fragment.append(this.list)
-
-        for (const section of SectionProvider.shared.array) {
+    #renderList(list = this.list, sections = SectionProvider.shared.tree) {
+        for (const section of sections) {
             const li = document.createElement("li")
             const a = document.createElement("a")
 
@@ -36,9 +33,22 @@ export class TableOfContents {
             }
 
             li.append(a)
-            this.list.append(li)
-        }
 
+            if (section.element.querySelectorAll("& > section").length > 0) {
+                const nestedList = document.createElement("ul")
+                this.#renderList(nestedList, section.children)
+                li.append(nestedList)
+            }
+
+            list.append(li)
+        }
+    }
+
+    render() {
+        const fragment = new DocumentFragment()
+        fragment.append(this.list)
+
+        this.#renderList()
         this.wrapper.append(this.heading, fragment)
 
         ElementProvider.shared.get("overview")

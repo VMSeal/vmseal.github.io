@@ -20,12 +20,17 @@ section {
         display: none;
     }
 
-    &.table-of-contents, &._overview {
-        padding-left: 0
-    }
-
     &._overview {
+        padding-left: 0;
         border-bottom: 1px solid var(--border-colour);
+    }
+}
+
+section.table-of-contents {
+    padding-left: 0;
+    
+    ul {
+        padding-left: 20px
     }
 }
 

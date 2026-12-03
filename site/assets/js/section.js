@@ -46,27 +46,19 @@ class SectionAnchor {
 export class SectionProvider {
     static shared = new SectionProvider()
 
-    #map
-    #array
-    #tree
+    map
+    array
+    tree
 
     constructor() {
-        this.#map = new Map()
-        this.#array = []
-        this.#tree = []
+        this.map = new Map()
+        this.array = []
+        this.tree = []
     }
 
     #allSectionElements() {
         return ElementProvider.shared.get("content")
             .getElementsByTagName("section")
-    }
-
-    get array() {
-        return this.#array
-    }
-
-    get tree() {
-        return this.#tree
     }
 
     #treeNode(parentElement) {
@@ -82,12 +74,19 @@ export class SectionProvider {
         return nodes
     }
 
-    accessById(id) {
-        return this.#map.get(id)
+    #populateTree() {
+        const rootSections = this.array
+            .filter(element => element.element.parentElement.id === ElementProvider.shared.get("content").id)
+
+        for (const rootSection of rootSections) {
+            rootSection.children = this.#treeNode(rootSection.element)
+        }
+
+        this.tree.push(...rootSections)
     }
 
     populate() {
-        if (this.#array.length > 0) {
+        if (this.array.length > 0) {
             return
         }
 
@@ -96,24 +95,17 @@ export class SectionProvider {
         for (const element of elements) {
             const id = element.id
 
-            if (sectionElementHasValidIdentifier(id)) {
-                const section = new Section(element, [])
-
-                this.#array.push(section)
-                this.#map.set(id, section)
+            if (!sectionElementHasValidIdentifier(id)) {
+                continue
             }
-        }
-    }
 
-    populateTree() {
-        const rootSections = this.#array
-            .filter(element => element.element.parentElement.id === ElementProvider.shared.get("content").id)
+            const section = new Section(element, [])
 
-        for (const rootSection of rootSections) {
-            rootSection.children = this.#treeNode(rootSection.element)
+            this.array.push(section)
+            this.map.set(id, section)
         }
 
-        this.#tree.push(...rootSections)
+        this.#populateTree()
     }
 }
 
@@ -149,7 +141,7 @@ export class Section {
     }
 
     scroll() {
-        const navbar = document.getElementById("navbar")
+        const navbar = ElementProvider.shared.get("navbar")
 
         window.scrollTo({
             top: this.heading.offsetTop - navbar.offsetHeight,
@@ -163,9 +155,7 @@ export class Section {
         // the hash is not unintentionally included if the user decides
         // to copy the current address.
         const onScrollAway = function () {
-            const updatedURL = window.location.origin + window.location.pathname
-
-            window.history.replaceState({}, document.title, updatedURL)
+            window.history.replaceState({}, document.title, CURRENT_BASE_URL)
             window.removeEventListener('scrollend', onScrollAway)
         }
 

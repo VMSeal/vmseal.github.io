@@ -12,12 +12,11 @@ function autoscroll() {
     const id = window.location.hash.slice(1)
 
     setTimeout(() => window.scrollTo(0, 0), 0);
-    setTimeout(() => SectionProvider.shared.accessById(id)?.scroll(), 0)
+    setTimeout(() => SectionProvider.shared.map.get(id)?.scroll(), 0)
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
     SectionProvider.shared.populate()
-    SectionProvider.shared.populateTree()
     autoscroll()
 
     const toc = new TableOfContents(SectionProvider.shared.array)

@@ -49,7 +49,6 @@ export class TableOfContents {
         fragment.append(this.list)
 
         this.#renderList()
-
         this.wrapper.append(this.heading, fragment)
 
         ElementProvider.shared.get("overview")

@@ -1,5 +1,5 @@
-import {ElementProvider} from "./util.js";
-import {SectionProvider} from "./section.js";
+import { ElementProvider } from "./util.js"
+import { SectionProvider } from "./section.js"
 
 export class TableOfContents {
     sections
@@ -19,7 +19,7 @@ export class TableOfContents {
         this.wrapper.classList.add("table-of-contents")
     }
 
-    #renderList(list=this.list, sections=SectionProvider.shared.tree) {
+    #renderList(list = this.list, sections = SectionProvider.shared.tree) {
         for (const section of sections) {
             const li = document.createElement("li")
             const a = document.createElement("a")

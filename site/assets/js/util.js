@@ -12,24 +12,24 @@ export class ElementProvider {
     static shared = new ElementProvider()
 
     #elements = {
-        navbar: document.getElementById('navbar'),
-        content: document.getElementById('content'),
-        overview: document.getElementById('_overview'),
+        navbar: document.getElementById("navbar"),
+        content: document.getElementById("content"),
+        overview: document.getElementById("_overview")
     }
 
-    constructor(elements=null) {
+    constructor(elements = null) {
         if (elements !== null) {
-            this.#elements = elements;
+            this.#elements = elements
         }
     }
 
     get(key) {
-        return this.#elements?.[key];
+        return this.#elements?.[key]
     }
 }
 
 export function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    return new Promise(resolve => setTimeout(resolve, ms))
 }
 
 export function setIconOf(element, icon) {

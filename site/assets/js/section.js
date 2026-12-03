@@ -1,4 +1,4 @@
-import {setIconOf, sleep, ElementProvider} from "./util.js";
+import { ElementProvider, setIconOf, sleep } from "./util.js"
 
 const CURRENT_BASE_URL = window.location.origin + window.location.pathname
 
@@ -12,22 +12,23 @@ class SectionAnchor {
     anchor
 
     constructor(heading, link) {
-        this.heading = heading;
-        this.link = link;
+        this.heading = heading
+        this.link = link
 
         this.anchor = null
     }
 
     beforeRender() {
         this.anchor = document.createElement("button")
-        this.anchor.classList.add("anchor");
+        this.anchor.classList.add("anchor")
+
         const label = `Copy link for the "${this.heading}" section`
         this.anchor.ariaLabel = label
         this.anchor.title = label
 
         setIconOf(this.anchor, "link")
 
-        this.anchor.addEventListener("click", e => this.onClick(e));
+        this.anchor.addEventListener("click", e => this.onClick(e))
     }
 
     async onClick() {
@@ -133,6 +134,14 @@ export class Section {
             : null
     }
 
+    get headingText() {
+        return this.#headingText
+    }
+
+    get hyperlink() {
+        return CURRENT_BASE_URL + `#${this.id}`
+    }
+
     update() {
         if (this.anchor) {
             this.anchor.beforeRender(this.heading.textContent)
@@ -146,27 +155,19 @@ export class Section {
         window.scrollTo({
             top: this.heading.offsetTop - navbar.offsetHeight,
             left: 0,
-            behavior: 'smooth'
+            behavior: "smooth"
         })
 
-        this.heading.classList.add('scrolled-into-view')
+        this.heading.classList.add("scrolled-into-view")
 
         // Used for removing the hash in the URL, if any, to ensure
         // the hash is not unintentionally included if the user decides
         // to copy the current address.
         const onScrollAway = async () => {
             window.history.replaceState({}, document.title, CURRENT_BASE_URL)
-            window.removeEventListener('scroll', onScrollAway)
+            window.removeEventListener("scroll", onScrollAway)
         }
 
         window.addEventListener("scroll", onScrollAway)
-    }
-
-    get headingText() {
-        return this.#headingText
-    }
-
-    get hyperlink() {
-        return CURRENT_BASE_URL + `#${this.id}`
     }
 }

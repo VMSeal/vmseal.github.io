@@ -1,6 +1,6 @@
-import {SectionProvider} from "./section.js"
-import {TableOfContents} from "./toc.js";
-import {ElementProvider} from "./util.js";
+import { SectionProvider } from "./section.js"
+import { TableOfContents } from "./toc.js"
+import { ElementProvider } from "./util.js"
 
 function autoscroll() {
     // Override default scroll-to-hash browser behaviour
@@ -11,7 +11,7 @@ function autoscroll() {
 
     const id = window.location.hash.slice(1)
 
-    setTimeout(() => window.scrollTo(0, 0), 0);
+    setTimeout(() => window.scrollTo(0, 0), 0)
     setTimeout(() => SectionProvider.shared.map.get(id)?.scroll(), 0)
 }
 

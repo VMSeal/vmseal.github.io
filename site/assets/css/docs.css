@@ -27,6 +27,8 @@ section {
 }
 
 section.table-of-contents {
+    padding-left: 0;
+    
     ul {
         padding-left: 20px
     }

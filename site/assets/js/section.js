@@ -48,10 +48,12 @@ export class SectionProvider {
 
     #map
     #array
+    #tree
 
     constructor() {
         this.#map = new Map()
         this.#array = []
+        this.#tree = []
     }
 
     #allSectionElements() {
@@ -61,6 +63,23 @@ export class SectionProvider {
 
     get array() {
         return this.#array
+    }
+
+    get tree() {
+        return this.#tree
+    }
+
+    #treeNode(parentElement) {
+        const childSectionElements = parentElement.querySelectorAll("& > section")
+
+        const nodes = []
+
+        for (const childSectionElement of childSectionElements) {
+            const section = new Section(childSectionElement, this.#treeNode(childSectionElement))
+            nodes.push(section)
+        }
+
+        return nodes
     }
 
     accessById(id) {
@@ -78,35 +97,48 @@ export class SectionProvider {
             const id = element.id
 
             if (sectionElementHasValidIdentifier(id)) {
-                const section = new Section(element)
+                const section = new Section(element, [])
 
                 this.#array.push(section)
                 this.#map.set(id, section)
             }
         }
     }
+
+    populateTree() {
+        const rootSections = this.#array
+            .filter(element => element.element.parentElement.id === ElementProvider.shared.get("content").id)
+
+        for (const rootSection of rootSections) {
+            rootSection.children = this.#treeNode(rootSection.element)
+        }
+
+        this.#tree.push(...rootSections)
+    }
 }
 
 export class Section {
+    element
     heading
     id
-    anchor
     parent
+    children
+    anchor
 
     #headingText
 
-    constructor(element) {
+    constructor(element, children) {
         this.element = element
         this.heading = this.element.firstElementChild
         this.id = this.element.id
-
+        this.children = children
         this.parent = ElementProvider.shared.get("content")
 
-        this.anchor = sectionElementHasValidIdentifier(this.id)
-            ? new SectionAnchor(this.heading.textContent, this.hyperlink)
-            : null
-
         this.#headingText = this.heading.textContent
+
+        this.anchor = sectionElementHasValidIdentifier(this.id)
+            ? new SectionAnchor(this.#headingText, this.hyperlink)
+            : null
     }
 
     update() {
@@ -132,6 +164,7 @@ export class Section {
         // to copy the current address.
         const onScrollAway = function () {
             const updatedURL = window.location.origin + window.location.pathname
+
             window.history.replaceState({}, document.title, updatedURL)
             window.removeEventListener('scrollend', onScrollAway)
         }

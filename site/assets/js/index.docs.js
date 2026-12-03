@@ -17,6 +17,7 @@ function autoscroll() {
 
 document.addEventListener("DOMContentLoaded", async () => {
     SectionProvider.shared.populate()
+    SectionProvider.shared.populateTree()
     autoscroll()
 
     const toc = new TableOfContents(SectionProvider.shared.array)

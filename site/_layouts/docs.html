@@ -5,18 +5,40 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="{{ site.site.description }}">
         <link rel="shortcut icon" type="image/png" href="/assets/favicon.png" />
-        <link rel="stylesheet" href="/assets/css/style.css" />
         <script src="/assets/js/index.docs.js" type="module"></script>
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/docs.css" />
         <title>{{ site.site.title }}</title>
+
+        <style>
+            #content.noscript {
+                visibility: hidden;
+            }
+        </style>
+
+        <!--Table of Contents do not get generated when JavaScript
+             is disabled, hence we don't need to make anything invisible
+             to prevent nasty layout shifts. -->
+        <noscript>
+            <style>
+                #content.noscript {
+                    visibility: visible !important;
+                }
+            </style>
+        </noscript>
     </head>
     <body>
         <nav class="navbar" id="navbar">
-            <a class="brand" href="/">
-                <img src="/assets/branding/Branding.png" alt="VMSeal" />
-            </a>
+            {% include logo.html %}
         </nav>
 
-        <main id="content">
+        <main id="content" class="noscript">
+            <section id="_overview" class="_overview">
+                <h1>Overview</h1>
+
+                {{ page.overview }}
+            </section>
+
             {{ content }}
         </main>
     </body>
